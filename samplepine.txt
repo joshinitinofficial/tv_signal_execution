@@ -1,0 +1,32 @@
+
+//@version=5
+strategy("EMA Crossover Webhook Strategy", overlay=true, margin_long=100, margin_short=100)
+
+// Strategy Inputs
+fastLength = input(9, title="Fast EMA Length")
+slowLength = input(21, title="Slow EMA Length")
+qty = input.float(1.0, title="Order Quantity")
+
+// Indicators
+fastEMA = ta.ema(close, fastLength)
+slowEMA = ta.ema(close, slowLength)
+
+plot(fastEMA, color=color.blue, title="Fast EMA")
+plot(slowEMA, color=color.orange, title="Slow EMA")
+
+// Crossover logic
+longCondition = ta.crossover(fastEMA, slowEMA)
+shortCondition = ta.crossunder(fastEMA, slowEMA)
+
+// Define the alert payloads using JSON formatting (simplified)
+// Replace "your_secure_passphrase_here" with your actual webhook passphrase.
+longAlertJson  = '{"passphrase": "your_secure_passphrase_here", "action": "long_strategy"}'
+shortAlertJson = '{"passphrase": "your_secure_passphrase_here", "action": "short_strategy"}'
+
+if (longCondition)
+    strategy.entry("Long", strategy.long, qty=qty, comment="Buy Signal")
+    alert(longAlertJson, alert.freq_once_per_bar_close)
+
+if (shortCondition)
+    strategy.entry("Short", strategy.short, qty=qty, comment="Sell Signal")
+    alert(shortAlertJson, alert.freq_once_per_bar_close)

@@ -1,0 +1,7 @@
+{
+  "passphrase": "your_secure_passphrase_here",
+  "action": "{{strategy.order.action}}",
+  "ticker": "{{ticker}}",
+  "price": {{strategy.order.price}},
+  "quantity": {{strategy.order.contracts}}
+}
